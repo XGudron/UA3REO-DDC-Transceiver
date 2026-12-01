@@ -1,0 +1,9 @@
+PASS: exact GMR, AT parser, escaped CSV, empty password, numeric validation, binary payload, overflow recovery, IPD headers
+PASS: mocked complete AT bridge (GMR, initialization, join state, DNS policy/failure, TCP open/send/IPD/close/status)
+PASS: 60 repeated scans (simulated hour), open TCP, start failure, timeout, retry, repeated failure, empty results, legacy filter, DNS fallback, Wi-Fi recovery, explicit disconnect, millis wraparound
+PASS: ordered TLS/GMR without cancellation, late completion discarded, deadline/Refresh, 262189 binary bytes in 257 paced frames, HTTP status, incomplete CIPSEND, short write, IP loss with stale AP status, scan without Hosted deinit, recovery and DHCP address change
+PASS: pending radio RPC, queued Refresh, independent GMR, timeout/late result, stale DHCP rejected, fresh GOT_IP, 12303, SNTP callback and UTC/offset, finite HTTP timeout, async DNS
+PASS: no periodic AP RPC, session UART baud saved, stale IP invalidated, unchanged GMR, logical AT reset without physical restart
+PASS: same-SSID join, logical reset with pending TCP/GMR, late response suppression, stale scan cleanup, no password in diagnostic trace
+PASS: 30 warm reset cycles after simulated 40-minute uptime; MUX/SNTP/DNS/recovery preserved; TCP send/IPD/close and explicit single-link mode
+PASS: 30 silent HTTP poll failures and recoveries without AT+RST; duplicate CIPSTART reclaim, fresh/buffered response protected, idle deadline, longer map budget, Telnet unaffected, independent links, millis wraparound, diagnostic reasons
