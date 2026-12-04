@@ -458,9 +458,9 @@ Allowed insertions in macros:
 ### SD Card
 
 * **File Manager** - Show SD Card file manager, support WAV playback and deleting files, listening and broadcasting recordings, as well as updating firmware from a memory card
-* **Profile Names** - Custom profile labels (up to 3 characters) for export/import settings and calibration buttons
-* **Export Settings** - Export settings and calibration data to SD card
-* **Import Settings** - Import settings and calibration data from SD card
+* **Profile Names** - Custom profile labels (up to 3 characters) for export/import settings, calibration and personal data buttons
+* **Export Settings** - Export settings (`wolf-settings*.ini`), calibration (`wolf-calibrations*.ini`) or personal data (`wolf-personal*.ini`) to SD card
+* **Import Settings** - Import settings, calibration or personal data from SD card
 * **Format SD card** - Format media drive
 * **Use FLASH as SD** - Use SPI FLASH as a small, slow SD card. Remember to format it before use. Not intended for audio recording.
 * **USB SD Card Reader** - Enable USB SD Card reader
@@ -754,6 +754,7 @@ Displays information about radio amateurs currently in the current band using "W
 
 ### Auto calibration
 
+* **Calibrate Iq mA** - Assistant for adjusting the quiescent currents of the PA driver and final stages (available when the INA226 current/voltage sensor is enabled). The transceiver goes to TX with zero output power, and the screen shows the current delta for each stage (PA Drive L/R, PA Final L/R) relative to the previous step; INA226 voltage offset and shunt can also be adjusted
 * **Calibrate SWR** - Assistant in measuring SWR and power meter
 * **Calibrate RF GAIN** - Assistant in adjusting RF Power output
 * **Calibrate PWR %** - Assistant for setting up the correction table, for precise setting of the % output power taking into account the nonlinearity of the gain (for the Use Power table function/calibration)

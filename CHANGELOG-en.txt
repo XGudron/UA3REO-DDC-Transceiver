@@ -1,3 +1,17 @@
+----Version 16.7.0----
++STM32: TX AGC Fast Restore disabled by default
++STM32: Maximum sidetone volume level linked to AGC Max Target Gain setting, Tnx RM0A
++STM32: Various bug fixes, Tnx RM0A, SP7MFR, Andrey
++STM32: Added multi-station queue processing, Author R6AEB
++STM32: Added the ability to import and export personal operator settings, Tnx SP7MFR
++STM32: Wolf-2-PRO: Implemented entry into ESP firmware mode without the need to press buttons and restart
++STM32: Wolf-2-PRO: Added control of GPIO pins of SC16IS750 (Mute, BT, EXT, ...)
++STM32: Added VFO-A/VFO-B/MAIN/SUB signatures to Dual FFT mode for spectrum areas depending on the current operating mode, Tnx EA5GSA
++STM32: Expanded Quick menu in Double RX mode
++STM32: Fixed a bug with current measurement via INA226, shunt recalibration may be required
++STM32: Improvements to the "Calibrate PWR %" service - improved accuracy, added display of the boundaries of the lower nonlinear gain section of the PA, as well as the compression point
++STM32: Added a prototype of the new "Calibrate Iq mA" service to help with setting quiescent currents
+
 ----Version 16.6.0----
 +STM32: WolfConsole software for remote control of the transceiver via the ESP32 Wolf-Interface has been added to the repository. Author RX3PX
 +STM32: When VBAT (and VBAT Rechargable) is heavily discharged, the battery is initially charged with a high current, and then decreases towards the end of the charge, Tnx R7KBI
