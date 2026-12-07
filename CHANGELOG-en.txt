@@ -1,3 +1,8 @@
+----Version 16.7.1----
++STM32: The "Show secondary VFO" setting now has 3 levels of adjustment Off/Auto/Always, Tnx EA5GSA
++STM32: Added TX high-pass filter adjustment for NFM "FM HPF TX Pass", Tnx RK6ZH
++STM32: Various bug fixes, Tnx R3TKS, SP7MFR, RK6ZH
+
 ----Version 16.7.0----
 +STM32: TX AGC Fast Restore disabled by default
 +STM32: Maximum sidetone volume level linked to AGC Max Target Gain setting, Tnx RM0A

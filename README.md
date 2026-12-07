@@ -221,6 +221,7 @@ Assignments are editable in *Settings → Front buttons*.
 * **DeEmphasis FM, us** - Setting up a filter to reduce high-frequency noise when receiving NFM/WFM
 * **DIGI LPF Pass** - LPF cutoff frequency when working in DIGI
 * **FM LPF Pass** - LPF cutoff frequency when working in FM
+* **FM HPF Pass** - HPF cutoff frequency when working in FM
 * **SSB HPF Pass** - HPF cutoff frequency when operating in SSB
 * **SSB LPF Pass** - LPF cutoff frequency when operating in SSB
 * **NOTCH Filter width** - Cutting width of Manual Notch filter
@@ -413,7 +414,7 @@ Allowed insertions in macros:
 * **Layout Theme** - Select interface theme (0 - default)
 * **S-Meter smooth** - Smoothing coefficient of the S-meter value
 * **S-Meter style** - Selecting layout of the analog S-Meter
-* **Show Sec VFO** - Show secondary VFO position on spectrum
+* **Show Sec VFO** - Show secondary VFO position on spectrum: Off (never), Auto (in SPLIT and Dual RX modes), Always
 * **TELNET Cluster Host** - Telnet server address for DX cluster
 * **TELNET Cluster Port** - Telnet server port for DX cluster
 * **WOLF Cluster** - Display Wolf TRX users on spectrum and send self data

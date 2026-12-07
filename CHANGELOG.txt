@@ -1,3 +1,8 @@
+----Version 16.7.1----
++STM32: Настройка "Show secondary VFO" теперь имеет 3 уровня регулировки Off/Auto/Always, Tnx EA5GSA
++STM32: Добавлена регулировка ФВЧ TX-фильтра для NFM "FM HPF TX Pass", Tnx RK6ZH
++STM32: Различные исправления ошибок, Tnx R3TKS, SP7MFR, RK6ZH
+
 ----Version 16.7.0----
 +STM32: TX AGC Fast Restore выключен по умолчанию
 +STM32: Максимальный уровень громкости самоконтроля привязан к настройке AGC Max Target Gain, Tnx RM0A
