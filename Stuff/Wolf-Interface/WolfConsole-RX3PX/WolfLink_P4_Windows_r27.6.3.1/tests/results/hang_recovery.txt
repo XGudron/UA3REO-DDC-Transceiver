@@ -1,0 +1,3 @@
+PASS: native-close stall, non-blocking disconnect, fresh CAT handshake, 20 UDP packets, no concurrent native driver, recovery/deferral
+PASS: route-probe stall, non-blocking disconnect, fresh CAT handshake, 20 UDP packets, no concurrent native driver, recovery/deferral
+PASS: independent GUI heartbeat detects stall and recovery, stack locations only

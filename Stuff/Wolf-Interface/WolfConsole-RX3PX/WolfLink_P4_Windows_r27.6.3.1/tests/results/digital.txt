@@ -1,0 +1,7 @@
+PASS: FT8/4/2/SSTV actual A/B CAT methods, band switch, editable frequencies, disable option, TX guard
+PASS: five independent C FT4-symbol reference vectors (FT2 double-rate transport)
+PASS: FT8 early slot, 3 actual CRC-checked signals, 0.247s
+PASS: FT4 early slot, 3 actual CRC-checked signals, 0.058s
+PASS: FT2 early slot, 3 actual CRC-checked signals, 0.032s
+PASS: approximate FT2 SNR in synthetic AWGN
+PASS: FT2 ADIF and duplicate guard

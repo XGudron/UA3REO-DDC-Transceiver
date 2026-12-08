@@ -1,0 +1,3 @@
+PASS: new QSO only, FT4 + manual, old/archive/foreign/incomplete excluded, dedup, restart, QSL, timeout review, DNS retry, pause, scope, crash, ADIF export, secrets not in SQLite
+PASS: all seven adapters, four read paths, ambiguous/SWL QSL rejected, HTTPS guard, no real requests
+PASS: asynchronous startup/close and single worker lock

@@ -1,0 +1,5 @@
+PASS: ADIF UTC in 3 timezones, midnight rollover, 4/6-digit time, invalid/future/end-before-start review, unchanged outbound UTC
+PASS: clock offset and uncertainty, cached date/clock jump/slow reply rejected
+PASS: durable queue paused by verified drift, failure does not clear pause, good clock resumes, future QSO review, no ADIF rewrite/credentials
+PASS: automatic same headset input, distinct input/output device names, other Bluetooth ignored, explicit/system/off overrides, USB headset and unplug
+PASS: worker microphone-first open, native rate fallback/resampling, PTT gating, UDP tap, automatic return and close barrier

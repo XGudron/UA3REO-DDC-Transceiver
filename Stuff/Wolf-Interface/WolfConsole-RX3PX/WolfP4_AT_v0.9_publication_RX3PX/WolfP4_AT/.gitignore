@@ -1,7 +1,0 @@
-build/
-*.elf
-*.bin
-*.hex
-*.log
-.DS_Store
-HostedCheck/LocalConfig.h

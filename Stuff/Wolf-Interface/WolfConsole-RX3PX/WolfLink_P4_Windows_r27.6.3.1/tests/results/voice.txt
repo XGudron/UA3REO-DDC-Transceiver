@@ -1,0 +1,2 @@
+PASS stationary microphone noise -5.94 dB, 2.2 kHz 3.00 dB, 0.155 ms/block, 15 ms DSP delay, zero TX, PTT reset, FT8 bypass
+PASS optional 3 kHz microphone low-pass preserves 1 kHz and attenuates 6 kHz by about 24 dB

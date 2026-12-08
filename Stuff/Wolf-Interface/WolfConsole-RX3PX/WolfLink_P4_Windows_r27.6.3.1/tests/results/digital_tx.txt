@@ -1,0 +1,1 @@
+PASS: FT2 period/spacing, actual 504 × 5ms UDP packets, intact PCM and cancellation (localhost only)

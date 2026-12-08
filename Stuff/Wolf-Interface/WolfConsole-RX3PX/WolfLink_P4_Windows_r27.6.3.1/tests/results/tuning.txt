@@ -1,0 +1,3 @@
+PASS: ACK acceptance vs confirmed STATE, order, rejection, timeout, superseding, cancellation and timing statistics
+PASS: cap old PCM in fixed profiles, latest packets retained, confirmed-retune purge, adaptive shrink and untouched TX epoch
+PASS: real panel, instant preview, single-flight 23 steps in 2 requests, ACK+STATE order, VFO A/B, reject, TX gate and disconnect cancellation

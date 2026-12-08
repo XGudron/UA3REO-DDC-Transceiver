@@ -1,0 +1,3 @@
+PASS Mac microphone at 0% sends digital silence with valid heartbeat
+PASS UDP loopback, gain, variable buffer lengths, two TX frames
+PASS 100 ms bursts, 400 ordered packets, 36x gain, zero discarded or starved

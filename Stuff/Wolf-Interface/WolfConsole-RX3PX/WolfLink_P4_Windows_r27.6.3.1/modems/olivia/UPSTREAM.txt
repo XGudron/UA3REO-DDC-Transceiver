@@ -1,0 +1,2 @@
+Olivia modem by Pawel Jalocha, from fldigi 61b97f4133c488063f3de1795c894d22d5032e8a (GPL). CLI and corrected synchronization noise index in this copy.
+Build: clang++ -O2 -arch arm64 -std=c++17 olivia.cpp -o ../../mac/WolfOlivia

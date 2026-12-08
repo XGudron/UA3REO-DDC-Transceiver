@@ -1,0 +1,3 @@
+PASS: Agent read-only auth, wrong station blocked, new only, manual CFM, no duplicate, uncertain reply, exact CALL
+PASS: offline amateur + broadcast browse; live radio override; no fictitious WOLF frequency
+PASS: actual Web UI offline selector, no CAT, status, I2C attach/detach, PTT disabled offline

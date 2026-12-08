@@ -1,0 +1,4 @@
+PASS: strict C++17 build without M_PI
+PASS: Olivia 8/250 PCM loopback, 984064 bytes
+PASS: Olivia 16/500 PCM loopback, 852992 bytes
+PASS: Olivia 32/1000 PCM loopback, 721920 bytes

@@ -1,0 +1,502 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c1420"><title>WOLF · Панель трансивера</title>
+<style>
+#offlineBrowse[hidden]{display:none!important} #onlineLogStatus{font-size:11px;white-space:nowrap} 
+:root{color-scheme:dark;--ice:#68dcff;--green:#a9f59a;--text:#e3edf5;--grey:#a4b1c0;--line:#334150;--bg:#111b27;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#203346,#0c131b 62%);color:var(--text);font:15px system-ui,Arial,sans-serif;min-height:100vh}main{max-width:1440px;margin:auto;padding:0 clamp(12px,3vw,48px) 30px}header,footer,.topline,.between,.lamps,.keys,.row,nav{display:flex;align-items:center}header,footer,.between,.topline{justify-content:space-between;gap:12px}header{min-height:78px}.identity{display:flex;align-items:center;gap:13px}.mark{width:36px;color:var(--ice);height:39px}.brand{font-size:23px;letter-spacing:.17em;font-weight:850}.sub{border-left:1px solid #466071;padding-left:14px;color:#a7b6c2;font-size:14px}.lamps{gap:12px;flex-wrap:wrap}.led{display:inline-flex;align-items:center;gap:7px;font:12px var(--mono);color:var(--grey)}.led:before{content:"";width:7px;height:7px;background:#758291;border-radius:50%}.led.good:before{background:var(--green);box-shadow:0 0 8px #91ef8b88}.led.bad:before{background:#ffa979}time{font:14px var(--mono);color:#adbfca}.shell{border:1px solid #384553;border-radius:14px;background:linear-gradient(115deg,#1b2734,#121d29 70%);box-shadow:0 14px 46px #0005,inset 0 1px #50606c50;padding:clamp(10px,1.3vw,19px)}.rxgrid{display:grid;grid-template-columns:minmax(203px,.85fr) minmax(260px,1.45fr) minmax(210px,1fr);gap:9px}.screen{background:linear-gradient(160deg,#101d29,#08131c);border:1px solid #354856;border-radius:7px;box-shadow:inset 0 3px 10px #0006}.meterbox{position:relative;padding:10px 12px;min-height:132px}.small,.scale,.eyebrow{font:11px var(--mono);letter-spacing:.11em;text-transform:uppercase;color:var(--grey)}.eyebrow{color:var(--ice)}.dial{width:100%;height:77px;display:block}.strong{font:700 16px var(--mono);color:var(--green)}.vfo{padding:15px clamp(11px,1.3vw,20px);display:flex;flex-direction:column;justify-content:space-between;gap:7px;border-top:2px solid #41525f}.vfo.active{border-top-color:var(--green)}.vfo.active .freq{color:var(--green);text-shadow:0 0 15px #75ee5d33}.freq{font:600 clamp(24px,3.25vw,59px)/1.2 var(--mono);letter-spacing:-.075em;color:#c8d6e1;white-space:nowrap}.freq span{color:#607a70}.vfo small{font:12px var(--mono);color:#b5c2ce}.rxlabel,.mode{font:700 12px var(--mono);border-radius:4px;padding:3px 7px;color:var(--ice);background:#183647}.rxlabel.live{color:#172b18;background:var(--green)}.rxlabel.tx{background:#ff9078;color:#361a12}.row,nav,.keys{gap:6px;flex-wrap:wrap}button,select,input{font:inherit}button,select{color:#dce6f1;background:linear-gradient(#354656,#273642 48%,#202b37 52%,#253240);border:1px solid #435463;border-bottom-color:#101a24;border-radius:5px;box-shadow:inset 0 1px #60738570,0 2px 0 #081019;padding:7px 12px;cursor:pointer}button{font-size:13px;font-weight:660}button:enabled:hover{border-color:#74bace}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--ice);outline-offset:2px}button:active:enabled{transform:translateY(1px)}button.on,button[aria-pressed=true]{color:#b8f7a3;background:linear-gradient(#3e574b,#23382f);box-shadow:inset 0 1px #a6e7a677,0 2px #0b150e;border-color:#588463}button:disabled{cursor:default;color:#81909d}.keys button{min-width:54px;flex:1}.bandbar{margin:12px 0}.overview{display:grid;grid-template-columns:minmax(0,2.5fr) minmax(238px,.9fr);gap:10px}.plot{padding:16px 17px 10px;border-radius:7px;background:#0b1723;border:1px solid var(--line)}h2{font-size:16px;line-height:1.2;margin:0;font-weight:700}.plot .between{align-items:baseline}canvas{width:100%;display:block;height:clamp(160px,22vh,250px)}.scale{display:flex;justify-content:space-between;letter-spacing:0;font-size:10px;margin:0 3px 0 35px}.tune{padding:14px;background:#182431;border:1px solid var(--line);border-radius:7px;display:flex;flex-direction:column;justify-content:space-between;gap:13px}.tune label{font-size:12px;color:#b2bdc9;display:block;margin-bottom:5px}.field{display:flex;gap:5px}.field input{min-width:0;width:100%}input{color:var(--text);background:#0a1520;border:1px solid #455462;border-radius:4px;padding:7px 9px;font-family:var(--mono)}.tune .row{flex-wrap:nowrap}.tune select{min-width:0;flex:1;font-size:13px}select option{background:#192b3a}.groups{margin:12px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}.block{border:1px solid var(--line);border-radius:7px;padding:12px;background:#15212c}.block h2{margin-bottom:10px}.block .keys{gap:5px}.keys button:before{display:block;content:"";height:2px;width:13px;border-radius:4px;background:#647483;margin:0 auto 5px}.keys .on:before{background:var(--green);box-shadow:0 0 6px #a5eab2}.strip{display:flex;align-items:center;flex-wrap:wrap;gap:9px;border-top:1px solid #384753;padding-top:12px}.strip button{min-height:40px}.ptt{border-color:#895649;color:#ffb1a1;background:linear-gradient(#553a34,#382b2a);touch-action:none;user-select:none}.ptt.held{background:#c14e39;color:white}.hold{touch-action:none;user-select:none}.strip #note{font-size:12px;color:#b2c4d2;flex:1;text-align:right}.panel{margin-top:14px;padding:0 2px}details{border-bottom:1px solid #344451}summary{cursor:pointer;font-weight:700;padding:14px 1px}.readouts{display:grid;grid-template-columns:repeat(auto-fit,minmax(143px,1fr));gap:7px;padding:4px 0 12px}.tile{padding:10px;background:#14202c;border-radius:5px}.tile small{display:block;color:#a8b7c5;font-size:11px}.tile b{font:600 17px var(--mono);display:block;margin:6px 0 0}.diag{font:12px/1.55 var(--mono);color:#bbd2df;overflow-wrap:anywhere}.panel .row{margin-bottom:12px}.panel input{max-width:100%}footer{margin-top:14px;color:#8597a5;font:11px var(--mono);flex-wrap:wrap}.unit{color:#adc4d4;font:12px var(--mono)}[hidden]{display:none!important}@media(min-width:1000px){.vfo:nth-child(3) .freq{font-size:clamp(27px,2.6vw,44px)}}@media(max-width:850px){.rxgrid{grid-template-columns:1fr 1fr}.meterbox{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:100px 1fr 95px;align-items:center}.dial{height:60px}.overview{grid-template-columns:1fr}.tune{display:grid;grid-template-columns:1fr 1fr;align-items:end}.tune h2{grid-column:1/-1}.groups{grid-template-columns:1fr}.sub{display:none}}@media(max-width:530px){main{padding:0 8px 18px}header{min-height:62px}.brand{font-size:19px}.mark{width:27px}.lamps{gap:7px}time{display:none}.rxgrid{gap:5px}.freq{font-size:clamp(19px,5.2vw,30px)}.vfo{padding:9px 7px}.meterbox{grid-template-columns:55px 1fr 70px;padding:4px 8px}.small,.eyebrow{font-size:10px}.tune{display:flex;align-items:stretch}.keys button{min-width:47px;padding:6px}.strip #note{flex-basis:100%;text-align:left}.plot{padding:12px 8px}.plot h2{font-size:14px}.brand+span{display:none}.shell{padding:8px}.led{font-size:10px}}
+.wordmark{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}.wordmark small{font:8px var(--mono);letter-spacing:.22em;color:#a1b5c7;margin-top:3px}.settingsLink{font-size:13px;color:#d5edf7;text-decoration:none;border:1px solid #445565;border-radius:5px;padding:7px 10px;background:#233342}.settingsLink:hover{border-color:var(--ice)}@media(max-width:530px){.settingsLink{font-size:12px;padding:6px}.identity{gap:6px}}
+#digital{margin:12px 0 0;background:#101f2b;border:1px solid var(--line);border-radius:7px;padding:0 14px}#digital summary small{margin-left:8px;color:var(--ice);font:12px var(--mono)}#digital p{font-size:13px;color:var(--grey);margin:0 0 10px}#digital a{color:var(--ice)}.decodes{width:100%;max-height:310px;overflow:auto;margin-bottom:12px}.decodes table{border-collapse:separate;border-spacing:0;width:100%;text-align:left;font:13px/1.5 var(--mono)}.decodes th,.decodes td{white-space:nowrap;border-bottom:1px solid #2a3d4b;padding:5px 9px}.decodes th{position:sticky;top:0;background:#1e303f;color:#bdccda;font-size:11px}.decodes td:nth-child(3){color:var(--green);font-weight:650}
+#digital{min-width:0;margin:0;min-height:202px;padding:15px}#digital p{margin:10px 0 12px}.audio-controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 0 10px}.audio-controls small{color:var(--grey)}.audio-controls button{margin-top:4px;min-height:30px}.knob{position:relative;width:48px;height:48px;touch-action:none;cursor:ns-resize;border:3px solid #516775;border-radius:50%;background:radial-gradient(circle at 38% 30%,#546b7d,#243341 57%,#111b25 80%);box-shadow:0 2px 4px #0009,inset 0 0 0 2px #15232d}.knob:after{content:"";position:absolute;left:calc(50% - 2px);top:4px;width:4px;height:12px;border-radius:2px;background:var(--ice);transform-origin:2px 17px;transform:rotate(var(--angle));box-shadow:0 0 5px #68dcff88}.knob:focus-visible{outline:2px solid var(--ice);outline-offset:3px}
+.vfo{position:relative}.vfoSelect{position:absolute;inset:0;background:transparent!important;border:0!important;border-radius:6px;box-shadow:none!important;z-index:1}.vfoSelect:enabled:hover{outline:1px solid var(--ice)}.vfoSelect:focus-visible{outline:2px solid var(--ice);outline-offset:0}.vfo .between:last-child{min-height:42px}.encoder{z-index:2;position:relative;width:46px;height:46px;min-width:46px;transform:translateX(8px);padding:0;border-radius:50%;border:2px solid #506671;box-shadow:0 3px 5px #0009,inset 0 0 0 3px #26343a;background:repeating-conic-gradient(#526777 0 5deg,#273b48 6deg 13deg);touch-action:none;cursor:grab;user-select:none}.encoder:active{cursor:grabbing}.encoder span{position:absolute;inset:3px;border-radius:50%;background:radial-gradient(circle at 38% 28%,#566570,#192934 80%);transform:rotate(var(--turn,0deg))}.encoder span:after{content:"";position:absolute;top:2px;left:calc(50% - 2px);width:4px;height:9px;border-radius:3px;background:var(--green)}.antennaBox{position:relative}.antList{position:absolute;bottom:110%;left:0;background:#142432;border:1px solid #536875;padding:5px;border-radius:6px;z-index:4;display:grid;gap:4px;min-width:100px}.antList button{white-space:nowrap}#cqInfo{font-size:12px}#cqHelp{padding:8px;border-left:2px solid var(--ice)}
+#frontKeys{display:contents}.strip button{white-space:nowrap}.strip:has(#frontKeys){gap:5px;flex-wrap:wrap}.strip:has(#frontKeys) button{padding-inline:8px}#note{flex-basis:100%}#pan{min-width:0;padding:14px;border:1px solid var(--line);border-radius:7px;background:#0c1823}#pan a{color:var(--ice);font-size:13px}#pan p,#spotStatus,.axis{font:12px var(--mono);color:var(--grey)}#pan canvas{display:block;width:100%;background:#09131c}#spectrum{height:114px}#water{height:96px}.axis{margin:4px 0}.plot[hidden]{display:none!important}
+#analysisPlot{min-width:0;padding:14px}#analysisPlot[hidden],#pan[hidden],#analysisPlot [hidden]{display:none!important}
+main{max-width:none;width:100%;padding:0 clamp(8px,2vw,32px) 20px}.shell,.screen,.plot,.block,.tune{min-width:0}header{flex-wrap:wrap;padding:10px 0}.lamps{min-width:0}.strip{overflow-wrap:anywhere}.overview.no-pan{grid-template-columns:1fr}.overview.no-pan .tune{display:flex;flex-direction:row;align-items:end;flex-wrap:wrap}.tune{justify-content:flex-start}.decodes{overflow-x:auto}
+#liveIQ,#spectrum{height:clamp(140px,24vh,300px)!important}#iqFall{height:clamp(50px,10vh,110px)!important}#ftRows{height:clamp(80px,17vh,180px)!important}#audioFFT{height:clamp(95px,16vh,180px)!important}.plotSwitch{font-size:12px;white-space:nowrap}#ftStatus{overflow-wrap:anywhere;min-width:0;font-size:12px}
+.plot-controls{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:8px 10px;border:1px solid var(--line);border-radius:7px;background:var(--bg)}.plot-controls input{accent-color:var(--ice)}#audioFFT{display:block;width:100%;background:#09131c}
+/* r23 per-QSO cards */
+#ftContacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:7px;margin:6px 0 9px;max-height:240px;overflow:auto;padding:3px}
+.qso-card{border:1.5px solid var(--qso);border-radius:7px;padding:8px 10px;background:color-mix(in srgb,var(--qso) 9%,#0b202b);box-shadow:0 0 5px color-mix(in srgb,var(--qso) 42%,transparent);min-width:0;color:#e3eff4;font-size:12px}
+.qso-card strong{font:700 17px var(--mono);color:var(--qso)}.qso-card .qso-meta{margin-top:5px;line-height:1.5}.qso-card .qso-state{font-size:11px;font-weight:bold}.qso-card.tx{box-shadow:inset 0 0 12px color-mix(in srgb,var(--qso) 35%,transparent),0 0 7px var(--qso)}
+:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]) .qso-card{background:color-mix(in srgb,var(--qso) 8%,white);color:#152d40;box-shadow:none}:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]) .qso-card strong{color:color-mix(in srgb,var(--qso) 45%,#102334)}
+.qso-card{cursor:pointer}.qso-toggle{width:100%;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;text-align:left;min-height:26px;cursor:pointer}.qso-toggle:after{content:'▾';color:var(--qso);margin-left:6px}.qso-toggle[aria-expanded=true]:after{content:'▴'}.qso-actions{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;padding-top:7px;border-top:1px solid var(--qso)}.qso-actions button{font-size:11px;padding:5px 7px;min-height:24px}.qso-actions small{display:block;width:100%;line-height:1.4}.qso-actions .qso-stop{border-color:#e98a8a}.qso-toggle:focus-visible{outline:2px solid var(--qso)}
+.qso-toggle{display:flex;flex-wrap:nowrap!important;gap:4px;justify-content:space-between;align-items:center}.qso-toggle strong{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qso-source{font:600 10px var(--mono);color:var(--qso);min-width:0;flex:0 1 auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.qso-extra{font:600 9px var(--mono);white-space:nowrap;flex-shrink:0}.qso-state{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]) .qso-source{color:#17665b}
+#releaseVersion{color:var(--ice);font-weight:700;white-space:nowrap}
+:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]) #releaseVersion{color:#17665b}
+#sstvCaptures{max-width:min(100%,340px)}#archiveNotice{font-size:12px;overflow-wrap:anywhere}
+@media(max-width:700px){.topline{flex-wrap:wrap}.audio-controls{gap:7px}.plot .between{flex-wrap:wrap}.tune,.groups{min-width:0}.vfo .freq{font-size:clamp(19px,5vw,36px)}.freq span{font-size:inherit}.sub{display:none}}
+@media(max-width:440px){.rxgrid{grid-template-columns:1fr}.meterbox{grid-column:auto}.freq{font-size:30px}.brand{font-size:17px}.lamps{font-size:10px}.tune .field{flex-wrap:wrap}}
+.sections-switch{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;margin:12px 0}.sections-switch label{cursor:pointer}.sections-switch input{accent-color:var(--ice)}
+.rf-axis{position:relative;height:1.6em;font:11px var(--mono);color:#aac0ca;overflow:hidden}.rf-axis span{position:absolute;white-space:nowrap;transform:translateX(-50%)}.rf-grid{position:absolute;inset:0;pointer-events:none;overflow:hidden}.rf-grid i{position:absolute;top:0;bottom:0;border-left:1px solid #7691a64a}.cluster-table{max-height:160px;overflow:auto;white-space:pre-wrap;font:12px var(--mono)}[hidden]{display:none!important}
+@media(min-width:660px){header{display:grid;grid-template-columns:auto auto minmax(0,1fr) auto}header .lamps{flex-wrap:nowrap}}@media(min-width:660px) and (max-width:1020px){header .lamps{gap:7px}header .lamps #link,header time{display:none}header #wifi{margin:0}header #headerStatus{font-size:12px}}header #headerStatus{font-size:13px;color:#a8c6ce;text-align:center;flex:1}header #wifi{margin-inline:clamp(0px,2vw,32px)}#digitalModes{display:flex;flex-wrap:nowrap;overflow-x:auto;margin-top:7px;gap:3px}#digitalModes button{flex:1 0 auto;min-width:40px;padding-inline:4px}#meterCtrl{display:block;margin:4px auto;min-width:78px}#meterPopup{position:fixed;z-index:20;background:#183345;color:white;border:1px solid #547485;border-radius:8px;padding:12px}#meterPopup input{width:85px}
+/* r21: opt-in cosmetics; with classic + theme no original rules are overridden. */
+:root[data-theme=aurora]{--ice:#70ffe1;--green:#a4f9bd;--line:#427b82;--theme-a:#0a1f2c;--theme-b:#193e42;--theme-c:#332b53;--theme-glow:#55d9c7}
+:root[data-theme=cyan]{--ice:#72e8ff;--green:#9af7ff;--line:#2c6e8e;--theme-a:#071725;--theme-b:#123448;--theme-c:#183b59;--theme-glow:#49bded}
+:root[data-theme]:not([data-theme=classic]) body{background:radial-gradient(ellipse at 10% 0%,var(--theme-b),transparent 58%),radial-gradient(ellipse at 95% 0%,var(--theme-c),transparent 60%),var(--theme-a)}
+:root[data-theme]:not([data-theme=classic]) :is(.shell,.vfo,.meterbox,.block,.plot,.tune,.tile,#digital){background:linear-gradient(145deg,var(--theme-a),var(--theme-b));border-color:var(--line)}
+:root[data-theme]:not([data-theme=classic]) :is(button:not(.ptt):not(.vfoSelect):not(.encoder),select,.settingsLink){background:linear-gradient(var(--theme-b),var(--theme-a));border-color:var(--line)}
+:root[data-theme]:not([data-theme=classic]) :is(button.on:not(.ptt),button[aria-pressed=true]:not(.ptt)){border-color:var(--ice);box-shadow:inset 0 0 9px var(--theme-glow),0 0 5px var(--theme-glow);color:var(--green)}
+:root[data-theme]:not([data-theme=classic]) .vfo.active .freq{color:var(--green);text-shadow:0 0 9px var(--theme-glow)}
+:root[data-background=solid] :is(body,.shell){background:var(--theme-a,#111b27)}
+:root[data-background=grid] :is(body,.shell){background:repeating-linear-gradient(90deg,transparent 0 31px,#72c7e212 31px 32px),repeating-linear-gradient(0deg,transparent 0 31px,#72c7e212 31px 32px),var(--theme-a,#111b27)}
+:root[data-background=aurora] :is(body,.shell){background:radial-gradient(ellipse at 12% 0%,#235c55,transparent 60%),radial-gradient(ellipse at 85% 12%,#48396e,transparent 60%),#091724}
+/* r22 light desktop chrome; the spectrum remains a dark instrument display. */
+:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]){color-scheme:light;--text:#172b3b;--grey:#405970;--ice:#176ca9;--green:#146b49;--line:#a9bac9;--theme-a:#f3f5f8;--theme-b:#ffffff;--theme-c:#dbe7f3;--theme-glow:#a0c9ea;--bg:#edf2f7}
+:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]) :is(button:not(.ptt),select,input,textarea,.settingsLink){color:#172b3b;background:#fff;border-color:#a9bac9;text-shadow:none}
+:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]) :is(.shell,.screen,.vfo,.meterbox,.block,.plot,.tune,.tile,#digital,#pan,.settingsLink,.field,.knob){color:var(--text);background:linear-gradient(145deg,#fff,#eaf0f6);border-color:var(--line)}
+:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]) :is(.eyebrow,.sub,.unit,.wordmark small,header #headerStatus,.axis,.rf-axis){color:#405970}
+:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]) :is(button.on:not(.ptt),button[aria-pressed=true]:not(.ptt)){background:#d6e9fa;color:#174e77;text-shadow:none}
+:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]) .vfo.active .freq{color:#146b49;text-shadow:none}
+:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]) .vfo:not(.active) .freq{color:#29465e;text-shadow:none}
+:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]) button:disabled{color:#8190a0;opacity:.65}
+:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]) :is(#ftRows,#digitalText,#stationRows,#dxRows,#webRows){color:#244b64!important}
+:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]) :is(.brand,.mark,.role,.strong,.small,label){color:#25465e}
+:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic])[data-background=grid] :is(body,.shell){background:repeating-linear-gradient(90deg,transparent 0 31px,#6095bd20 31px 32px),repeating-linear-gradient(0deg,transparent 0 31px,#6095bd20 31px 32px),#f0f5fa}
+:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic])[data-background=solid] :is(body,.shell){background:#f3f5f8}
+:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic])[data-background=aurora] :is(body,.shell){background:radial-gradient(ellipse at 12% 0%,#d0f0e5,transparent 60%),radial-gradient(ellipse at 85% 12%,#e0e3f7,transparent 60%),#eef3f8}
+.meterbox{--meter-blue:#55c9ff;--meter-red:#f25e55;--meter-rx:#91e9a1;--meter-tx:#f4bd65}:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]) .meterbox{--meter-blue:#17659a;--meter-red:#b42b25;--meter-rx:#247a43;--meter-tx:#956012}.dial{height:clamp(90px,9vw,125px);overflow:visible}.meterbox #swrReadout{color:#55c9ff;font:700 12px var(--mono);white-space:nowrap}.meterbox .between{gap:4px;flex-wrap:wrap}:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]) .meterbox #swrReadout{color:#17659a}@media(max-width:850px){.dial{height:105px}.meterbox{grid-template-columns:65px minmax(0,1fr) 100px}}@media(max-width:440px){.meterbox{grid-template-columns:1fr;display:block}.dial{height:120px}}
+/* r26.8.5 DX network */
+.dx-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer}.dx-summary strong{font:800 16px var(--mono);letter-spacing:.08em;color:var(--ice)}.dx-summary span,.dx-credit{color:var(--grey);font-size:11px}.dx-summary b{margin-left:auto;color:var(--green);font:700 12px var(--mono)}.dx-sources{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:7px;margin:12px 0}.dx-source{min-width:0;border:1px solid var(--line);border-left:3px solid #8794a2;border-radius:7px;padding:8px 10px;background:var(--bg)}.dx-source[data-state=ok]{border-left-color:#55bf9b}.dx-source[data-state=error]{border-left-color:#dc8875}.dx-source-head{display:flex;gap:6px;justify-content:space-between;font-size:12px;align-items:center}.dx-source-head strong{color:var(--spot)}:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]) .dx-source-head strong{color:color-mix(in srgb,var(--spot) 40%,#142f40)}.dx-source-head span{font:10px var(--mono);color:var(--grey)}.dx-source b{display:block;font:700 14px var(--mono);color:var(--ice);margin:7px 0 3px}.dx-source small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:10px;color:var(--grey)}.dx-tools{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:10px 0}.dx-tools input[type=search]{flex:1;min-width:165px;border:1px solid var(--line);border-radius:5px;padding:7px;color:var(--text);background:var(--bg)}.dx-tools label{font-size:12px}.dx-table{max-height:280px;overflow:auto;border:1px solid var(--line);border-radius:6px}.dx-grid{width:100%;border-collapse:collapse;font:11px var(--mono);text-align:left}.dx-grid th{position:sticky;top:0;background:var(--bg);color:var(--grey);z-index:1}.dx-grid th,.dx-grid td{padding:5px 8px;border-bottom:1px solid var(--line)}.dx-grid td{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dx-grid tbody tr:hover{background:#6688a118}.dx-call{color:var(--spot)!important;border:0!important;box-shadow:none!important;background:transparent!important;padding:2px!important;font:700 12px var(--mono);min-height:0!important;cursor:pointer}.dx-call:focus-visible{outline:2px solid var(--ice)}:root:is([data-theme=light],[data-theme=ice_white],[data-theme=arctic]) .dx-call{color:color-mix(in srgb,var(--spot) 35%,#153247)!important}.dx-detail{font-size:11px;overflow-wrap:anywhere;color:var(--grey);margin-top:8px}
+
+.iq-health{display:inline-flex;align-items:center;gap:5px;font:700 10px var(--mono);letter-spacing:.04em;white-space:nowrap;color:var(--muted,#9ab3bf);border:1px solid currentColor;border-radius:12px;padding:4px 7px}.iq-health:before{content:'';width:6px;height:6px;border-radius:50%;background:currentColor}.iq-health[data-state="ONLINE"]{color:#2eaf80}.iq-health[data-state="WAIT"],.iq-health[data-state="PAUSE"]{color:#c79232}.iq-health[data-state="ERROR"]{color:#de7566}.iq-restart{padding:3px 7px!important;min-width:28px!important;font-size:15px!important;line-height:1!important}
+</style><link rel="stylesheet" href="professional.css">
+<main><header><div class="identity"><svg class="mark" viewBox="0 0 44 46" aria-hidden="true"><path fill="currentColor" d="M2 4l14 7 6-4 6 4 14-7-4 22-16 17L6 26zm6 6 4 15 10 11 10-11 4-15-10 7-4-4-4 4z"/><path fill="currentColor" d="m13 22 7 2-2 3zm18 0-7 2 2 3z"/></svg><div class="wordmark"><b class="brand">WOLFLINK</b><small id="operatorCall">PROFESSIONAL</small></div><span class="sub">Панель трансивера</span></div><button id="wifi" disabled>Подключить Wi-Fi</button><span id="headerStatus"></span><div class="lamps"><button id="connection" disabled>Связь с WOLF</button><span class="led" id="link">I²C</span><span class="led" id="cat">CAT</span><time id="clock"></time><a class="settingsLink" id="logBtn" href="#" title="LOG">LOG</a><button type="button" id="onlineLogStatus" title="Онлайн-журналы">LOG SYNC · —</button><a class="settingsLink" id="settingsBtn" href="#">Настройки</a></div></header>
+<section class="shell" id="proShell"><section id="proToolbar" class="pro-toolbar"><div class="pro-brand"><b>PROFESSIONAL</b><small>WORKSPACE / r27.6.3.1</small></div><div class="pro-switch" id="proWorkspace"><button data-workspace="classic">CLASSIC</button><button data-workspace="dx">DX HUNTER</button><button data-workspace="digital">DIGITAL</button><button data-workspace="contest">CONTEST</button><button data-workspace="station">STATION</button></div><div class="pro-actions"><select id="panelLayout" aria-label="Компоновка приборов" title="Компоновка приборов"><option value="classic">Classic</option><option value="compact">Compact</option><option value="digital">Digital</option><option value="hybrid" selected>Hybrid</option></select><select id="proTheme" aria-label="Тема оформления"></select><button id="proEdit" aria-pressed="false">Компоновка ⚙</button></div></section><section id="stationTools" hidden><strong>STATION</strong><label><input id="station_enabled" type="checkbox" checked> DX аналитика</label><label><input id="station_map_switch" type="checkbox">Карта / Grayline</label><label><input id="station_tracker_switch" type="checkbox">DXCC Tracker</label><label><input id="station_rank_switch" type="checkbox">Intelligent DX</label><small>Опционально · пауза расчётов при TX / AUTO CQ</small></section><div class="rxgrid"><div class="screen meterbox"><div class="eyebrow" id="meterTitle">S-метр</div><svg id="dial" class="dial" viewBox="0 0 330 139" role="img" aria-label="S / Po / КСВ"></svg><div id="linearMeter" hidden role="img" aria-label="S / Po / КСВ"><div id="linearScale" class="linear-scale"></div><div class="linear-track" id="linearSignal"></div><div id="linearSWR" hidden><div id="linearSWRScale" class="linear-scale"></div><div class="linear-track" id="linearSWRTrack"></div></div></div><div class="between meter-values"><b class="strong" id="dbm">—</b><span class="unit" id="meterUnit">dBm</span><span id="swrReadout" hidden title="КСВ">—</span></div><button id="meterCtrl" type="button">—</button><form hidden id="meterPopup"><label><span id="meterSetting"></span> <input type="number" min="0" required id="meterAmount"></label> <button>Применить</button> <button type="button" id="meterClose">×</button></form></div>
+<div class="screen vfo" id="card0"><button class="vfoSelect write" id="choose0" aria-label="Выбрать VFO A" type="button"></button><div class="between"><b class="eyebrow">VFO A</b><span class="mode" id="mode0">—</span></div><strong class="freq" id="hz0">—</strong><div class="vfo-meta" id="vfoMeta0" hidden></div><div class="between"><small>МГц</small><button class="encoder" id="enc0" type="button" aria-label="Валкодер VFO A" title="Вращайте ручку или колесо мыши. Стрелки — на один шаг." hidden><span aria-hidden="true"></span></button><span class="rxlabel" id="role0">—</span></div></div>
+<div class="screen vfo" id="card1"><button class="vfoSelect write" id="choose1" aria-label="Выбрать VFO B" type="button"></button><div class="between"><b class="eyebrow">VFO B</b><span class="mode" id="mode1">—</span></div><strong class="freq" id="hz1">—</strong><div class="vfo-meta" id="vfoMeta1" hidden></div><div class="between"><small>МГц</small><button class="encoder" id="enc1" type="button" aria-label="Валкодер VFO B" title="Вращайте ручку или колесо мыши. Стрелки — на один шаг." hidden><span aria-hidden="true"></span></button><span class="rxlabel" id="role1">—</span></div></div><div id="hybridQuick" hidden class="instrument-quick" role="group" aria-label="Быстрое управление"><div id="hybridButtons"></div><div id="instrumentStatus" class="instrument-status"><span id="instP4">P4 —</span><span id="instI2C">I²C —</span><span id="instAudio">AF —</span><span id="instUTC">UTC —</span><span id="instAnt">ANT —</span></div></div><div id="digitalStatus" hidden class="instrument-status"></div></div>
+<nav class="keys bandbar" id="bands" aria-label="Диапазоны"></nav><div id="offlineBrowse" class="row" style="padding:5px 8px;gap:8px"><small>Автономно · DX / LOG · без CAT</small><label for="offlineBand">Диапазон просмотра</label><select id="offlineBand" aria-label="Диапазон просмотра DX"></select><small>Не перестраивает WOLF</small></div>
+<div class="overview" id="overview"><div id="plotControls" class="plot-controls" role="group" aria-label="Графики и настройка частоты"><label class="plotSwitch"><input id="panVisible" type="checkbox" checked> Панорама</label><label class="plotSwitch" title="Автоматическое восстановление USB I/Q в RX"><input id="iqEnabled" type="checkbox"> USB I/Q</label><span id="iqIndicator" class="iq-health" data-state="OFF" role="status" title="USB I/Q">IQ OFF</span><button id="iqRestart" class="iq-restart" type="button" title="Перезапустить только USB I/Q" aria-label="Перезапустить только USB I/Q" disabled>↻</button><label class="plotSwitch"><input id="audioVisible" type="checkbox" checked> Спектр звука</label><button id="plotsToggle" type="button" aria-pressed="false">Пауза графиков</button><div class="tune" role="group" aria-label="Настройка частоты"><span id="target" class="eyebrow">VFO —</span><form id="freqForm" class="field" title="Прямой ввод, Гц"><input id="freqInput" inputmode="numeric" autocomplete="off" placeholder="14 074 000" aria-label="Частота в герцах"><button class="write">Ввод</button></form><div class="row" role="group" aria-label="Шаг перестройки"><button class="write" id="down" aria-label="Уменьшить частоту">−</button><select id="step" title="Шаг перестройки" aria-label="Шаг перестройки"></select><button class="write" id="up" aria-label="Увеличить частоту">+</button></div></div><div id="audioStrip" class="audio-controls" role="group" aria-label="Громкость приёма"><button id="speaker" aria-pressed="false" title="Звук выключен">Включить звук</button><button id="volLess" aria-label="Тише на 5 процентов">−</button><input id="volume" type="range" min="0" max="10000" step="1" value="70" aria-label="Громкость приёма Mac"><button id="volMore" aria-label="Громче на 5 процентов">+</button><b id="volNumber" class="small">0.7%</b><small id="soundState" role="status" class="audio-status">Звук выключен</small></div></div><section id="pan" class="plot"><div class="between"><h2>Панорама · карта диапазона I²C</h2><select id="span" aria-label="Ширина карты"><option value="12000">12 кГц</option><option value="48000">48 кГц</option><option value="96000">96 кГц</option></select></div><p id="panStatus" role="status">Ожидание трансивера</p><canvas id="spectrum" style="width:100%;height:154px" aria-label="Измерения RX1 в dBm на посещённых частотах"></canvas><div style="margin-left:38px;margin-right:8px"><div class="rf-axis" id="mapAxis"></div></div><small>Точки — замеры при перестройке за последние 3 мин. <span id="spotStatus"></span></small></section><section id="analysisPlot" class="plot" hidden><div class="between"><h2 id="analysisTitle"></h2><label id="swapLabel"><input type="checkbox" id="swapIQ"> Поменять I/Q</label></div><p id="analysisInfo"></p><p id="ftInfo" hidden></p><div id="ftControls" class="row" hidden><button id="autoCQ">AUTO CQ</button><button id="ftStop">СТОП FT8</button><button id="ftRepeat" title="Запрет повторных QSO — срок действия">QSO: сутки UTC</button><span id="ftStatus"></span></div><div id="ftContacts" hidden aria-label="QSO"></div><div id="ftRows" style="height:154px;overflow:auto;color:#9de5ce"></div><div id="iqWrap" style="position:relative"><div id="iqGrid" class="rf-grid"></div><div id="webMarkers" style="position:absolute;inset:0;pointer-events:none;overflow:hidden"></div><canvas id="liveIQ" style="width:100%;height:154px"></canvas></div><canvas id="iqFall" style="width:100%;height:70px" aria-label="Водопад USB I/Q"></canvas><div class="rf-axis" id="iqAxis"></div></section>
+<section class="plot" id="digitalPanel" hidden>
+<div class="between"><h2 id="digitalName"></h2><label id="textCenterBox" hidden>Тон, Гц <input id="textCenter" type="number" min="300" max="3200" step="1" value="1500"></label><button id="sstvPause" hidden></button><label id="sstvRxLabel" hidden>Приём SSTV <select id="sstvRxFormat"></select></label><div><label id="sstvTxLabel" for="digitalFormat" hidden>Передача SSTV</label> <select id="digitalFormat" aria-label="Формат"></select></div></div>
+<p id="digitalState" aria-live="polite"></p><pre id="digitalText" style="white-space:pre-wrap;overflow:auto;max-height:12em"></pre>
+<img id="digitalImage" hidden alt="RX" style="max-width:100%;max-height:50vh;object-fit:contain">
+<div class="row"><select id="faxStation" aria-label="Станция WEFAX"></select><button id="faxStart">Приём с текущей строки</button>
+<button id="sstvFile">Выбрать изображение</button><input id="oliviaText" maxlength="240" aria-label="Olivia TX" placeholder="CQ CQ DE …">
+<input id="digitalCall" aria-label="Позывной" placeholder="CALL"><button id="digitalTX">TX</button><button id="digitalStop">Стоп TX</button><button id="sstvSave">Записать QSO с изображением</button><select id="sstvCaptures" hidden aria-label="RX SSTV"></select></div><p id="archiveNotice" hidden></p>
+</section></div>
+
+<section id="audioPlot" class="plot"><div class="between"><h2>Спектр звукового канала · Wi-Fi</h2><span id="afInfo">Ожидание звука Wi-Fi</span></div><canvas id="audioFFT" style="height:120px"></canvas><div id="afAxis" class="between axis"></div></section><div class="groups" id="groups"><div class="block"><h2>Вид работы</h2><div class="keys" id="modes"></div></div><div class="block"><h2>Приёмник</h2><div class="keys" id="switches"></div><nav id="digitalModes" class="keys" aria-label="Цифровые виды"></nav><details id="modeHints" hidden style="margin-top:8px;font-size:12px"><summary id="modeHintsTitle">Возможные частоты</summary><p id="modeHintsText" style="line-height:1.55;white-space:normal"></p><small>Только подсказки · настройка VFO вручную</small></details></div></div>
+
+<div class="strip" id="controlStrip"><button class="write" id="va">VFO A</button><button class="write" id="vb">VFO B</button><span class="antennaBox"><button id="antenna" title="Переключить антенну">Антенна —</button><button id="antMore" aria-label="Выбрать антенный порт" aria-expanded="false" aria-controls="antList">▾</button><span id="antList" class="antList" hidden></span></span><button class="write" id="copy">A → B</button><button class="write" id="split">SPLIT</button><span id="frontKeys"></span><button class="write ptt" id="ptt">● PTT · удерживать</button><button class="write hold" id="tune">TUNE · удерживать</button><button id="rx">RX</button><span id="note" role="status">Ожидание трансивера</span></div><details class="plot" id="stationPanel" hidden><summary class="dx-summary"><strong>DX NETWORK</strong><span>Интернет-станции · LIVE</span><b id="dxCount">—</b></summary><div id="dxSources" class="dx-sources"></div><div class="dx-tools"><input id="dxSearch" type="search" placeholder="Позывной / источник / режим" aria-label="Поиск спотов"><label><input id="dxReportView" type="checkbox"> PSK · кто кого слышит</label><select id="proColor" aria-label="Расцветка позывных"><option value="source">Цвет: источник</option><option value="worked">Цвет: журнал / DXCC</option></select><button id="dxOpenSettings">Источники ⚙</button></div><div id="stationRows" class="dx-table" role="region" aria-label="DX споты"></div><div id="proDxStatus" class="pro-muted"></div><div id="proLegend" class="pro-legend" hidden></div><p id="stationStatus" class="dx-detail"></p><small class="dx-credit">PSK Reporter by Philip Gladstone · MQTT feed by Tom Fanning M0LTE. Интернет-спот не подтверждает слышимость на вашем приёмнике.</small></details><section id="station_map" class="plot station-module" hidden><div class="pro-heading"><div><small>Оффлайн-карта · солнечный терминатор</small><h2>WORLD / GRAYLINE</h2></div></div><div id="station_map_body"></div></section><section id="station_tracker" class="plot station-module" hidden><div class="pro-heading"><div><small>Статистика локального ADIF</small><h2>DXCC TRACKER</h2></div></div><div id="station_tracker_body"></div></section><section id="station_rank" class="plot station-module" hidden><div class="pro-heading"><div><small>Приоритет новых станций · ручная перестройка</small><h2>INTELLIGENT DX</h2></div></div><div id="station_rank_body"></div></section><section id="webSkimmers" class="plot" hidden><h2>Web Skimmers</h2><p id="webStatus"></p><div id="webRows" style="max-height:140px;overflow:auto;font:12px var(--mono)"></div></section>
+<section id="dxPanel" class="plot" hidden><h2>DX-кластер · споты SSB</h2><p id="dxStatus"></p><div id="dxRows" style="max-height:160px;overflow:auto;font:12px var(--mono)"></div></section><section id="proContest" class="plot pro-card" hidden><div class="pro-heading"><div><small>LOG / SESSION</small><h2>Журнал и темп QSO</h2></div><button id="proLog">Открыть LOG</button></div><div class="pro-kpis" id="proKpis"></div><div id="proRecent"></div><small id="proLogStatus" class="pro-muted"></small></section></section>
+<div class="sections-switch" role="group" aria-label="Видимые разделы"><label><input type="checkbox" checked id="toggle_show_readings" aria-controls="show_readings"> Показания трансивера</label><label><input type="checkbox" checked id="toggle_show_advanced" aria-controls="show_advanced"> Расширенные параметры и управление</label><label><input type="checkbox" checked id="toggle_show_diag" aria-controls="show_diag"> Диагностика I²C и CAT</label></div><section class="panel" id="detailPanels"><details id="show_readings" open><summary>Показания трансивера</summary><div class="readouts" id="mainTiles"></div></details>
+<details id="show_advanced"><summary>Расширенные параметры и управление</summary><div id="moreTiles" class="readouts"></div><form class="row" id="attForm"><label for="att">Аттенюатор, дБ</label><input id="att" type="number" min="0" max="31" required><button class="write">Применить</button></form><form class="row" id="powerForm"><label for="power">Мощность возбуждения, %</label><input id="power" type="number" min="0" max="100" required><button class="write">Применить</button></form></details>
+<details id="show_diag"><summary>Диагностика I²C и CAT</summary><p class="diag" id="diag"></p><form id="queryForm" class="row"><label for="query">Запрос CAT</label><select id="query"></select><button id="ask">Прочитать</button></form><p class="diag" id="manual"></p><form class="row" id="msgForm"><label for="msg">Сообщение на дисплей Волка</label><input id="msg" maxlength="63" placeholder="До 63 знаков ASCII"><button id="sendMsg">Передать</button></form></details></section>
+<footer><span><span>WolfLink Professional · ESP32-P4</span> · <strong id="releaseVersion">r27.6.3.1 · 1.27.631</strong></span><span id="pinInfo">I²C · 0x76</span></footer></main>
+<aside id="proCallCard" class="pro-call-card" hidden role="region" aria-label="Информация о корреспонденте"></aside><script src="language.js"></script><script src="dsp.js"></script><script src="analysis.js"></script><script src="station.js"></script><script src="professional.js"></script><script src="qrc:///qtwebchannel/qwebchannel.js"></script><script>
+let bridge, sequence=0;
+const waiting=new Map();
+window.wolfDesktop={
+ run(){new QWebChannel(qt.webChannelTransport,ch=>{
+   bridge=ch.objects.desktop;
+   $('wifi').disabled=false;
+   $('wifi').onclick=()=>bridge.wifi();
+   bridge.linkInfo.connect(s=>{text('wifi',s==='up'?tr('Отключить Wi-Fi'):s==='pending'?tr('Отменить Wi-Fi'):tr('Подключить Wi-Fi'));window.wolfInstruments?.link(s)});
+   bridge.statusInfo.connect(s=>text('headerStatus',s));
+   const sections=['show_readings','show_advanced','show_diag'];
+   function sectionState(key,visible){$(key).hidden=!visible;$('toggle_'+key).checked=visible;$('detailPanels').hidden=sections.every(k=>$(k).hidden)}
+   for(const key of sections)$('toggle_'+key).onchange=e=>{sectionState(key,e.target.checked);bridge.plotVisible(key,e.target.checked)};
+   bridge.logSyncInfo?.connect?.(raw=>{const p=JSON.parse(raw),el=$('onlineLogStatus');text('onlineLogStatus',p.label);el.title=p.detail;el.style.color=p.state==='ok'?'#65e7ac':p.state==='error'?'#f0a08d':''});bridge.stationInfo.connect(raw=>setStations(JSON.parse(raw)));bridge.proInfo?.connect?.(raw=>window.wolfPro?.feed(JSON.parse(raw)));bridge.requestStations();
+   // Only update background layers on actual appearance changes. No filters on text/canvas.
+   let lastAppearance='';
+   function applyBackground(p){
+     const theme=p.theme||'classic',background=p.background||'theme',a=p.bg_adjust||{};
+     const signature=JSON.stringify([theme,background,a]);if(signature===lastAppearance)return;lastAppearance=signature;
+     const root=document.documentElement;root.dataset.theme=theme;root.dataset.background=background;
+     const brightness=Math.max(70,Math.min(130,Number(a.brightness??100)||100));
+     const mix=Math.max(0,Math.min(35,Number(a.tint)||0))/100;
+     const color=/^#[0-9a-f]{6}$/i.test(a.tint_color||'')?a.tint_color:'#32a8c0';
+     const els=document.querySelectorAll('body,.shell');
+     for(const el of els)el.style.removeProperty('background-image');
+     if(brightness===100&&mix===0)return;
+     const b=(brightness-100)/100,layers=[];
+     if(b!==0){const c=b>0?255:0;const shade=`rgba(${c},${c},${c},${Math.abs(b)})`;layers.push(`linear-gradient(${shade},${shade})`)}
+     if(mix){const c=[1,3,5].map(i=>parseInt(color.slice(i,i+2),16));const shade=`rgba(${c.join(',')},${mix})`;layers.push(`linear-gradient(${shade},${shade})`)}
+     for(const el of els){const original=getComputedStyle(el).backgroundImage;el.style.backgroundImage=[...layers,...(original==='none'?[]:[original])].join(',');}
+   }
+   $('ftRepeat').onclick=()=>bridge.ftSettings();
+   let lastOperationalPrefs='';
+   bridge.uiPrefs.connect(raw=>{const p=JSON.parse(raw);if(p.offline_browse_hz)$('offlineBand').value=String(p.offline_browse_hz);window.digitalAutoDial=p.digital_auto_dial!==false;const r=document.documentElement,b=p.buttons||{};r.dataset.customActive=/^#[0-9a-f]{6}$/i.test(b.active||'')?'1':'0';r.dataset.customPressed=/^#[0-9a-f]{6}$/i.test(b.pressed||'')?'1':'0';r.style.setProperty('--custom-active',b.active||'#72cef4');r.style.setProperty('--custom-pressed',b.pressed||'#65e7ac');r.style.setProperty('--custom-glow',`${Math.round((b.glow??45)*.15)}px`);r.style.setProperty('--custom-opacity',`${b.brightness??80}%`);text('operatorCall',p.operator||'PROFESSIONAL');applyBackground(p);window.wolfPro?.prefs(p);window.wolfInstruments?.prefs(p.panel_layout,p.plot_sizes);const {theme,background,bg_adjust,pro,buttons,operator,panel_layout,plot_sizes,...other}=p;const signature=JSON.stringify(other);if(signature===lastOperationalPrefs)return;lastOperationalPrefs=signature;window.keyBindings=p.keys;window.qsoCardsEnabled=p.qso_cards!==false;if(window.lastFTInfo)showFTContacts(window.lastFTInfo);text('ftRepeat','QSO: '+tr(({1:'1 месяц',6:'6 месяцев',12:'1 год'})[p.repeat_months]||'Сутки UTC'));if(Array.isArray(p.bands))p.bands.forEach((v,i)=>{const b=$('band'+i);if(b)b.hidden=!v});for(const k of sections)sectionState(k,p.sections[k]);$('panVisible').checked=p.pan!==false;$('iqEnabled').checked=!!p.iq_enabled;window.swrPoints=Array.isArray(p.swr_points)?p.swr_points:[];updateMeter();$('audioVisible').checked=p.audio!==false;window.refreshPlotVisibility();$('step').value=String(p.step);window.wolfPan?.setSpan(p.map_span)});
+   $('panVisible').onchange=e=>{window.refreshPlotVisibility();bridge.plotVisible('pan_enabled',e.target.checked)};
+   $('iqEnabled').onchange=e=>{window.refreshPlotVisibility();bridge.plotVisible('iq_enabled',e.target.checked)};
+   $('iqRestart').onclick=()=>bridge.restartIQ();
+   $('audioVisible').onchange=e=>{window.refreshPlotVisibility();bridge.plotVisible('af_enabled',e.target.checked)};
+   $('step').onchange=e=>{bridge.viewValue('step',Number(e.target.value));window.wolfInstruments?.refresh()};
+   bridge.analysis.connect(raw=>{const p=JSON.parse(raw);try{showAnalysis(p)}finally{bridge.analysisDone(p.sequence)}});
+   document.getElementById('autoCQ').onclick=()=>{if(dial){say(tr('Дождитесь подтверждения частоты WOLF'));return}bridge.ftAction('auto','')};
+   document.getElementById('ftStop').onclick=()=>bridge.ftAction('stop','');
+   bridge.ftInfo.connect(raw=>showFTContacts(JSON.parse(raw)));
+   bridge.state.connect(raw=>window.dispatchEvent(new CustomEvent('wolf-state',{detail:JSON.parse(raw)})));
+   bridge.offline.connect(()=>{for(const p of waiting.values()){clearTimeout(p.timer);p.reject(Error(tr('Соединение прервано')))}waiting.clear();window.dispatchEvent(new Event('wolf-link'))});
+   bridge.ack.connect((id,code,msg)=>{const p=waiting.get(id);if(!p)return;waiting.delete(id);clearTimeout(p.timer);if(code<300)p.resolve(msg);else{const err=Error(tr(msg));err.status=code;p.reject(err)}});
+   bridge.soundInfo.connect((on,vol,detail)=>{window.wolfInstruments?.audio(on,detail);text('volNumber',Number((vol/100).toFixed(2))+'%');text('soundState',detail);$('speaker').title=detail;$('speaker').setAttribute('aria-pressed',String(on));text('speaker',on?tr('Выключить звук'):tr('Включить звук'));if(!adjusting)$('volume').value=vol});
+   document.getElementById('swapIQ').onchange=e=>bridge.swapIQ(e.target.checked);
+   bridge.sync();
+ })},
+ command(op,value='',owner=0){
+   if(!bridge)return Promise.reject(Error(tr('Нет связи')));
+   const id=++sequence;
+   return new Promise((resolve,reject)=>{const timer=setTimeout(()=>{waiting.delete(id);reject(Error(tr('Нет подтверждения ESP32')))},3500);waiting.set(id,{resolve,reject,timer});bridge.command(id,op,String(value),String(owner))})
+ }
+};
+</script><script>(()=>{
+'use strict';
+const el=id=>document.getElementById(id),canvas=el('spectrum'),g=canvas.getContext('2d');
+const history=new Map(),ttl=180000;
+let radio={},span=48000,context='',lastStamp=null,spots=[],generation=0,busy=false,queried=0,hitSpots=[],drawWidth=0,drawHeight=0;
+function hitAt(e){
+ if(window.wolfDialActive||!valid()||window.plotsPaused||document.hidden||canvas.parentElement.hidden)return null;
+ const b=canvas.getBoundingClientRect();if(!b.width||!b.height)return null;
+ const x=(e.clientX-b.left)*drawWidth/b.width,y=(e.clientY-b.top)*drawHeight/b.height;
+ return hitSpots.find(s=>x>=s.x&&x<=s.x+s.w&&y>=s.y-11&&y<s.y+1);
+}
+canvas.addEventListener('click',e=>{const hit=hitAt(e);if(hit)window.tuneSpot?.(hit.hz)});
+canvas.addEventListener('mousemove',e=>{const hit=hitAt(e);canvas.style.cursor=hit?'pointer':'default';canvas.title=hit?hit.title+tr(' · Перестроить VFO'):'';if(hit)window.wolfPro?.hover(hit.spot,e);else window.wolfPro?.leave()});
+canvas.addEventListener('mouseleave',()=>{canvas.style.cursor='default';canvas.title='';window.wolfPro?.leave()});
+try{const n=Number(localStorage.wolfSpan);if([12000,48000,96000].includes(n))span=n}catch{}
+el('span').value=String(span);
+el('span').onchange=()=>{span=Number(el('span').value);bridge?.viewValue('map_span',span);try{localStorage.wolfSpan=span}catch{}resetSpots();draw()};
+function resetSpots(){++generation;queried=0;spots=[];el('spotStatus').textContent=''}
+function valid(){return radio.rx&&Number.isSafeInteger(radio.vfo)&&radio.vfo>0&&radio.mode!=null}
+let drawTimer=0,lastDraw=0;
+function draw(){
+  if(window.wolfDialActive && performance.now()-lastDraw<80){
+    if(!drawTimer)drawTimer=setTimeout(()=>{drawTimer=0;draw()},80);
+    return;
+  }
+  if(drawTimer){clearTimeout(drawTimer);drawTimer=0}
+  lastDraw=performance.now();hitSpots=[];
+  if(window.plotsPaused || document.hidden || canvas.parentElement.hidden)return;
+  const w=Math.max(220,canvas.clientWidth),h=Math.max(140,Math.round(canvas.clientHeight)),dpr=Math.min(window.devicePixelRatio||1,2);
+  drawWidth=w;drawHeight=h;
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){
+    canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);
+  }
+  g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#09131c';g.fillRect(0,0,w,h);
+  const left=38,right=w-8,top=32,bottom=h-15;
+  const y=db=>top+(Math.max(-150,Math.min(-30,db))+30)/-120*(bottom-top);
+  const x=hz=>left+(.5+(hz-radio.vfo)/span)*(right-left);
+  g.font='10px monospace';
+  for(const db of [-30,-60,-90,-120,-150]){
+    g.fillStyle='#92abb8';g.fillText(String(db),3,y(db)+3);
+    g.fillStyle='#203745';g.fillRect(left,y(db),right-left,1);
+  }
+  const ticks=frequencyTicks(radio.vfo,span,right-left);
+  for(const t of ticks){g.fillStyle='#304655';g.fillRect(x(t),top,1,bottom-top)}
+  const ok=valid(),low=radio.vfo-span/2,high=radio.vfo+span/2;
+  drawFrequencyAxis(el('mapAxis'),null,ok?ticks:[],radio.vfo,span);
+  if(!ok){el('panStatus').textContent=radio.mode==null?tr('Ожидание состояния WOLF по I²C'):tr('Пауза · ожидание приёма');return}
+  g.fillStyle='#648582';g.fillRect(x(radio.vfo),top,1,bottom-top);
+  let count=0;const now=Date.now();
+  for(const [hz,p] of history){
+    if(now-p.t>=ttl){history.delete(hz);continue}
+    if(hz<low||hz>high)continue;count++;
+    g.fillStyle=hz===radio.vfo?'#b4f69e':'#68d7eb';g.beginPath();g.arc(x(hz),y(p.db),3,0,2*Math.PI);g.fill();
+  }
+  let end=[-1,-1];g.font='11px monospace';
+  for(const spot of(window.dxVisibleSpots||[])){const hz=spot.hz,call=spot.call;
+    if(hz<low||hz>high)continue;
+    const pos=x(hz),label=Math.max(left,Math.min(pos,right-g.measureText(call).width));
+    const lane=end.findIndex(n=>n<label);g.fillStyle=spotColor(spot.source,spot);g.fillRect(pos,top-4,1,4);
+    if(lane>=0){const y=12+12*lane,tw=g.measureText(call).width;g.fillText(call,label,y);end[lane]=label+tw+4;hitSpots.push({x:label,y,w:tw,hz:Number(hz),call,title:spotTitle(spot),spot});}
+  }
+  el('panStatus').textContent=count?tr('RX1 · dBm · измерено частот в окне: ')+count:tr('Ожидание первого измерения RX1 · CAT');
+}
+window.wolfPan={setSpan(n){if([12000,48000,96000].includes(n)&&span!==n){span=n;el('span').value=String(n);draw()}},reset(){context='';lastStamp=null;history.clear();hitSpots=[];resetSpots()},update(next){
+  const ctx=[next.active,next.mode,next.rx].join('/');
+  if(ctx!==context){history.clear();lastStamp=null;context=ctx;resetSpots()}
+  let changed=next.vfo!==radio.vfo || next.mode!==radio.mode || next.rx!==radio.rx || next.active!==radio.active;
+  if(next.vfo!==radio.vfo)resetSpots();
+  radio=next;
+  const p=radio.sample;
+  if(valid()&&Array.isArray(p)&&p[0]===radio.vfo&&Number.isFinite(p[1])&&p[2]!==lastStamp){
+    changed=true;lastStamp=p[2];history.delete(p[0]);history.set(p[0],{db:p[1],t:Date.now()});
+    if(history.size>1024)history.delete(history.keys().next().value);
+  }
+  if(changed)draw();
+},redraw:draw};
+window.addEventListener('resize',draw);
+})();</script><script>
+'use strict';
+const $=id=>document.getElementById(id), text=(id,s)=>{const e=$(id),v=String(s);if(e.textContent!==v)e.textContent=v}, modeNames=['LSB','USB','CW','NFM','WFM','AM','SAM','SAM-L','SAM-U','DIGL','DIGU','IQ','LOOP','RTTY','DSB'];
+let previousVfo=null,state=null, localNote='', noteUntil=0, browserOnline=false, held=null, busy=false, bootAt=0;
+const metrics={
+ SM2:['RX1','dBm'],SM3:['RX2','dBm'],FW:[tr('Полоса RX'),tr('Гц')],AN:[tr('Антенна'),''],PC:[tr('Возбуждение'),'%'],'RM.W':[tr('Мощность TX'),tr('Вт')],'RM.S':[tr('КСВ · шкала CAT'),tr('дел.')],
+ ID:['CAT ID',''],GC:[tr('АРУ'),''],NB:[tr('Бланкер'),''],NR:[tr('Шумоподавление'),''],NT:[tr('Режектор'),''],FS:[tr('Быстрый шаг'),''],PA:[tr('Предусилитель'),''],RA:[tr('Аттенюатор'),tr('дБ')],MT:['Mute',''],LK:[tr('Блокировка'),''],SC:[tr('Сканирование'),''],AC:[tr('Тюнер · код CAT'),''],RG:['RF Gain · CAT',''],AG0:['AF RX1 · CAT',''],AG1:['AF RX2 · CAT',''],MG:['Mic Gain · CAT',''],KS:[tr('Скорость CW'),'WPM'],GT:[tr('АРУ · код CAT'),''],XT:['XIT',''],VX:['VOX',''],NL:[tr('Уровень NB · CAT'),''],RL:[tr('Уровень NR · CAT'),''],SL:[tr('Срез НЧ · CAT'),''],SH:[tr('Срез ВЧ · CAT'),''],VD:[tr('Задержка VOX · CAT'),''],SM0:[tr('Индикатор 0 · CAT'),''],SM1:[tr('Индикатор 1 · CAT'),'']};
+const switchInfo={PA:'PRE',GC:'AGC',NB:'NB',NR:'DNR',NT:'NOTCH',FS:'FAST',MT:'MUTE',LK:'LOCK',SC:'SCAN',XT:'XIT',VX:'VOX'};
+function known(k,limit=60000){const m=state?.m?.[k];return m&&browserOnline&&state.online&&((state.at-m[1])>>>0)<limit?m[0]:null}
+function say(s){localNote=s;noteUntil=Date.now()+3200;text('note',s)}
+function on(id,yes){const e=$(id),v=String(!!yes);if(e.classList.contains('on')!==!!yes)e.classList.toggle('on',!!yes);if(e.getAttribute('aria-pressed')!==v)e.setAttribute('aria-pressed',v)}
+function newBtn(parent,id,label,act){const b=document.createElement('button');b.id=id;b.textContent=label;b.className='write';b.disabled=true;b.onclick=act;$(parent).append(b)}
+function post(op,v='',owner=0){return window.wolfDesktop.command(op,v,owner)}
+async function send(op,v=''){
+ if(busy)return;
+ if(['fa','fb','dialA','dialB','vfo','mode','split','raw','rx','ptt','tune','copy'].includes(op))resetDial();
+ busy=true;
+ try{const cmd=await post(op,v);say(cmd?tr('Ожидаем ответ Волка · ')+cmd:tr('Запрос принят'))}catch(e){say(e.message)}finally{busy=false}
+}
+function active(){return state?.v?.[1]}
+function freq(i){return state?.v?.[2+i]}
+window.tuneSpot=function(n){
+ const i=active(),v=state?.v;
+ if(!browserOnline||!state?.online||state.model==='AUTO'||(i!==0&&i!==1)||v[7]!==0||v[8]!==0||v[9]!==0||state.held||held)
+   return say(tr('Перестройка по споту: требуется свободный RX'));
+ if(!Number.isSafeInteger(n)||n<=0||n>99999999999)return say(tr('Проверьте частоту в герцах'));
+ if(busy||dial?.pending)return say(tr('Предыдущая команда ещё в работе'));
+ resetDial();if(freq(i)!==n)send(i?'spotB':'spotA',String(n));
+};
+function setHz(n){const i=active();if(i!==0&&i!==1)return say(tr('Нет активного VFO'));if(!Number.isSafeInteger(n)||n<=0||n>99999999999)return say(tr('Проверьте частоту в герцах'));send(i?'fb':'fa',String(n))}
+const bands=[[tr('160 м'),1850000,1800000,2000000],[tr('80 м'),3650000,3500000,4000000],[tr('60 м'),5357000,5250000,5450000],[tr('40 м'),7100000,7000000,7300000],[tr('30 м'),10120000,10100000,10150000],[tr('20 м'),14200000,14000000,14350000],[tr('17 м'),18100000,18068000,18168000],[tr('15 м'),21200000,21000000,21450000],[tr('12 м'),24915000,24890000,24990000],[tr('10 м'),28400000,28000000,29700000],[tr('6 м'),50125000,50000000,54000000],[tr('2 м'),145500000,144000000,148000000]];
+$('onlineLogStatus').onclick=()=>bridge?.onlineLogSettings();
+for(const [name,hz] of [...bands,['LW',200000],['MW',1000000],['120m SW',2400000],['90m SW',3300000],['75m SW',3950000],['49m SW',6000000],['41m SW',7300000],['31m SW',9700000],['25m SW',11800000],['22m SW',13700000],['19m SW',15200000],['16m SW',17600000],['13m SW',21550000],['11m SW',25800000]]){const o=document.createElement('option');o.value=String(hz);o.textContent=name;$('offlineBand').append(o)}
+$('offlineBand').value='14200000';$('offlineBand').onchange=()=>bridge?.offlineBrowse($('offlineBand').value);
+bands.forEach(([name,hz,lo,hi],i)=>{
+ newBtn('bands','band'+i,name,()=>{resetDial();if(window.digitalAutoDial!==false&&['FT8','FT4','FT2','SSTV'].includes(window.chosenDigital)&&bridge)bridge.digitalAction('band',String(hz));else setHz(hz)});const b=$('band'+i);b.classList.add('pro-band');b.dataset.lo=lo;b.dataset.hi=hi;b.textContent='';
+ const label=document.createElement('span');label.textContent=name;label.className='band-name';
+ const bar=document.createElement('span');bar.className='bar';const fill=document.createElement('i');fill.style.width='0%';bar.append(fill);
+ const count=document.createElement('b');count.className='band-count';count.textContent='—';b.append(label,bar,count);b.title=name+' · '+tr('Выбрать диапазон');
+});
+const modes={'1':0,'2':1,'3':2,'4':3,'5':6,'6':9,'8':11,'9':10};
+for(const [cmd,num] of Object.entries(modes))newBtn('modes','m'+cmd,modeNames[num],()=>{if(cmd==='3'&&bridge){bridge.digitalAction('select','CW');return} send('mode',cmd)});
+function switchVal(k){const raw=known(k);if(raw===null)return null;if(k==='PA')return raw[0]==='1'?1:0;return Number(raw)}
+for(const [key,label] of Object.entries(switchInfo)){
+ newBtn(['PA','GC','NB','NR','NT','FS'].includes(key)?'switches':'frontKeys','sw'+key,label,()=>{
+ const val=switchVal(key);if(val===null)return send('query',key);
+ send('switch',key+(key==='NR'?((val+1)%3):Number(!val)));
+ });
+}
+for(const n of [1,10,50,100,500,1000,5000,10000,100000,1000000])$('step').add(new Option(n<1000?n+tr(' Гц'):n<1e6?n/1000+tr(' кГц'):tr('1 МГц'),n));
+$('step').value='100';$('up').onclick=()=>turn(active(),1);$('down').onclick=()=>turn(active(),-1);
+$('freqForm').onsubmit=e=>{e.preventDefault();const v=$('freqInput').value.replace(/\s/g,'');if(!/^\d{1,11}$/.test(v))return say(tr('Введите частоту в герцах'));setHz(Number(v))};
+$('va').onclick=()=>send('vfo','0');$('vb').onclick=()=>send('vfo','1');$('copy').onclick=()=>send('fb',String(freq(0)));$('split').onclick=()=>send('split',String(Number(!state.v[9])));
+$('attForm').onsubmit=e=>{e.preventDefault();send('atten',$('att').value)};
+$('powerForm').onsubmit=e=>{e.preventDefault();send('power',$('power').value)};
+$('queryForm').onsubmit=e=>{e.preventDefault();send('query',$('query').value)};$('msgForm').onsubmit=e=>{e.preventDefault();send('message',$('msg').value)};
+for(const [key,[name]] of Object.entries(metrics)){
+ const el=document.createElement('div');el.className='tile';const title=document.createElement('small'),v=document.createElement('b');
+ title.textContent=name;v.id='val'+key;v.textContent='—';el.append(title,v);
+ $(['SM2','SM3','FW','AN','PC','RM.W','RM.S'].includes(key)?'mainTiles':'moreTiles').append(el);
+ if(!key.startsWith('RM.'))$('query').add(new Option(key+' · '+name,key));
+}
+for(const k of ['FA','FB','VS','FT','MD','IF','OI'])$('query').add(new Option(k,k));
+$('query').value='SM2';
+function releaseHold(){
+ const h=held;if(!h)return;held=null;h.up=true;clearInterval(h.timer);$(h.op).classList.remove('held');
+ // If a release races the initial POST, release once more after it resolves.
+ post('release','',h.id,true).catch(()=>{});if(!h.started)h.request.finally(()=>post('release','',h.id,true).catch(()=>{})).catch(()=>{});
+}
+async function press(op,e){
+ if(held||$(op).disabled||e.repeat)return;e.preventDefault();if(dial){say(tr('Дождитесь подтверждения частоты WOLF'));return}
+ if(e.pointerId!==undefined){if(e.button!==0)return;$(op).setPointerCapture(e.pointerId)}
+ resetDial();const h={op,id:crypto.getRandomValues(new Uint32Array(1))[0]||1,up:false,started:false,renewing:false};held=h;
+ h.request=post(op,'',h.id);
+ try{await h.request;h.started=true;if(h.up)return;$(op).classList.add('held');
+ h.timer=setInterval(async()=>{if(h.renewing||h.up)return;h.renewing=true;try{await post('renew','',h.id)}catch(e){releaseHold();say(e.message)}finally{h.renewing=false}},350);
+ }catch(e){if(held===h)held=null;say(e.message)}
+}
+for(const op of ['ptt','tune']){
+ const b=$(op);b.onpointerdown=e=>press(op,e);b.onpointerup=releaseHold;b.onpointercancel=releaseHold;b.onlostpointercapture=releaseHold;b.oncontextmenu=e=>e.preventDefault();
+ b.onkeydown=e=>{if(e.key===' '||e.key==='Enter')press(op,e)};b.onkeyup=e=>{if(e.key===' '||e.key==='Enter')releaseHold()};
+}
+window.addEventListener('blur',()=>{resetDial();releaseHold()});window.addEventListener('pagehide',()=>{resetDial();releaseHold()});document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseHold()});
+$('rx').onclick=()=>{resetDial();releaseHold();post('rx').then(()=>say(tr('Запрошен приём'))).catch(e=>say(e.message))};
+function formatHz(h){return h==null?'—':Math.floor(h/1e6)+'.'+String(Math.floor(h/1000)%1000).padStart(3,'0')+'.'+String(h%1000).padStart(3,'0')}
+let txSince=null;
+// SWR is read from RM1, not estimated from the TX power.  A measured
+// calibration is optional; without it we explicitly display raw CAT dots.
+function txMetric(k){
+ const m=state?.m?.[k];
+ if(txSince===null||!m||((m[1]-txSince)>>>0)>=0x80000000)return null;
+ const raw=known(k,5000);if(raw===null||raw==='')return null;
+ const n=Number(raw);return Number.isFinite(n)&&n>=0?n:null;
+}
+function swrReading(raw,pts){
+ if(raw===null)return {position:null,label:'—'};
+ if(pts.length!==5)return {position:Math.min(1,raw/30),label:raw+' CAT'};
+ const ratio=[1,1.5,2,3,5],position=[0,.25,.5,.75,1];
+ if(raw<=pts[0])return {position:0,label:raw===pts[0]?'1.00':'≤1.00'};
+ if(raw>=pts[4])return {position:1,label:raw===pts[4]?'5.00':'≥5.00'};
+ const i=pts.findIndex(x=>raw<=x)-1, t=(raw-pts[i])/(pts[i+1]-pts[i]);
+ return {position:position[i]+t*.25,label:(ratio[i]+t*(ratio[i+1]-ratio[i])).toFixed(2)};
+}
+function updateMeter(){
+ const live=browserOnline&&state?.online, tx=live&&(state.v[7]===1||state.v[8]===1);
+ const raw=tx?txMetric('RM.W'):(live&&state.v[7]===0?known('SM2',5000):null);
+ const value=raw===null||raw===''||!Number.isFinite(Number(raw))?null:tx?Number(raw):-Math.abs(Number(raw));
+ const pts=window.swrPoints||[],swr=swrReading(tx?txMetric('RM.S'):null,pts);
+ text('meterTitle',tx?tr('Мощность TX')+' / '+tr('КСВ'):tr('S-метр'));
+ const control=$('meterCtrl'), popup=$('meterPopup');
+ control.disabled=!live||(!tx&&(state.v[7]!==0||state.v[8]!==0));
+ const base=freq(active())>=30000000?-93:-73;
+ const sval=value===null?'—':value>base?'S9+'+Math.round(value-base):'S'+Math.max(0,Math.round(9+(value-base)/6));
+ control.textContent=value===null?'—':tx?value+' '+tr('Вт'):sval;
+ control.dataset.tx=tx?'1':'0';
+ if(!live||popup.dataset.tx!==control.dataset.tx)popup.hidden=true;
+ text('meterUnit',tx?tr('Вт'):'dBm');text('dbm',value===null?'—':value);
+ $('swrReadout').hidden=!tx;text('swrReadout',tr('КСВ')+' '+swr.label);
+ $('swrReadout').title=pts.length===5?tr('КСВ по калибровке CAT'):tr('Деления RM1 CAT; отношение КСВ не калибровано');
+ window.wolfInstruments?.meter(value,base,tx,swr.position,pts.length===5);
+ if(document.documentElement.dataset.panelLayout!=='digital')drawDial(value,base,tx,swr.position,pts.length===5);
+}
+function drawDial(value,base,tx,swr=null,cal=false){
+ if(document.hidden)return;
+ const svg=$('dial'),point=(n,r)=>{const a=(-53+106*n)*Math.PI/180;return [165+r*Math.sin(a),168-r*Math.cos(a)]};
+ const p=(n,r)=>point(n,r).map(v=>v.toFixed(2)).join(' ');
+ const axisKey=base+'/'+cal;
+ if(drawDial.axisKey!==axisKey){
+   drawDial.axisKey=axisKey;drawDial.needleKey=null;let html='';
+   const arc=(a,b,r,c)=>`<path d="M ${p(a,r)} A ${r} ${r} 0 0 1 ${p(b,r)}" fill="none" stroke="${c}" stroke-width="1.7"/>`;
+   const tick=(n,r,label,color,major=true)=>{let o=`<path d="M ${p(n,r)} L ${p(n,r+(major?5:3))}" stroke="${color}" stroke-width="1"/>`;if(label!==null){const [x,y]=point(n,r+12);o+=`<text x="${x}" y="${y+2.7}" fill="${color}" text-anchor="middle" font-size="9" font-family="monospace">${label}</text>`}return o};
+   const neutral='var(--text)',red='var(--meter-red)',blue='var(--meter-blue)';
+   html+=arc(0,.6,142,neutral)+arc(.6,1,142,red)+arc(0,1,113,neutral)+arc(0,1,84,blue);
+   for(let i=0;i<=15;i++)html+=tick(i/15,142,[1,3,5,7,9,11,13,15].includes(i)?(i<=9?i:'+'+(i-9)*10):null,i>9?red:neutral,[1,3,5,7,9,11,13,15].includes(i));
+   // Power has its own, linear 0–100 W arc (numeric display remains unclipped).
+   for(let i=0;i<=10;i++)html+=tick(i/10,113,i%2===0?i*10:null,neutral,i%2===0);
+   const labels=cal?['1','1.5','2','3','5']:['0','7.5','15','22.5','30'];
+   for(let i=0;i<=8;i++)html+=tick(i/8,84,i%2===0?labels[i/2]:null,blue,i%2===0);
+   html+=`<text x="11" y="49" fill="${neutral}" font-size="10">S</text><text x="288" y="49" fill="${red}" font-size="9">dB</text><text x="30" y="82" fill="${neutral}" font-size="10">Po W</text><text x="48" y="109" fill="${blue}" font-size="9">${cal?'SWR':'SWR CAT'}</text>`;
+   html+='<path id="meterNeedle" stroke="#b8f5aa" stroke-width="2.3" stroke-linecap="round" visibility="hidden"/><path id="swrNeedle" stroke="var(--meter-blue)" stroke-width="2.3" stroke-linecap="round" visibility="hidden"/>';
+   svg.innerHTML=html;
+ }
+ const needleKey=JSON.stringify([value,tx,swr]);if(drawDial.needleKey===needleKey)return;drawDial.needleKey=needleKey;
+ const needle=svg.querySelector('#meterNeedle'),second=svg.querySelector('#swrNeedle');
+ const n=value===null?null:Math.max(0,Math.min(1,tx?value/100:(value<=base?9+(value-base)/6:9+(value-base)/10)/15));
+ if(n===null)needle.setAttribute('visibility','hidden');else{needle.setAttribute('d',`M ${p(n,36)} L ${p(n,tx?119:148)}`);needle.setAttribute('visibility','visible');needle.setAttribute('stroke',tx?'var(--meter-tx)':'var(--meter-rx)')}
+ if(!tx||swr===null)second.setAttribute('visibility','hidden');else{second.setAttribute('d',`M ${p(swr,36)} L ${p(swr,90)}`);second.setAttribute('visibility','visible')}
+}
+let switching=false;
+$('connection').onclick=async()=>{
+ if(switching||!browserOnline||!state)return;
+ switching=true;$('connection').disabled=true;
+ try{
+  const desired=state.enabled===false?'1':'0';
+  await post('link',desired);
+  state={...state,enabled:desired==='1',online:false,ts:false,v:[],m:{}};resetDial();render();
+ }catch(e){say(e.message)}finally{switching=false;render()}
+};
+function antMenu(open){$('antList').hidden=!open;$('antMore').setAttribute('aria-expanded',String(open))}
+$('antMore').onclick=()=>antMenu($('antList').hidden);
+$('antenna').onclick=()=>{
+ const a=known('AN');
+ if(a===null){send('query','AN');antMenu(true);return}
+ if(/^[0-3]$/.test(a))send('antenna',String(Number(a)^1));else antMenu(true);
+};
+for(let i=0;i<4;i++){
+ const b=document.createElement('button');b.textContent='ANT '+(i+1);b.onclick=()=>{antMenu(false);send('antenna',String(i))};$('antList').append(b);
+}
+document.addEventListener('pointerdown',e=>{if(!e.target.closest('.antennaBox'))antMenu(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')antMenu(false)});
+let dial=null;
+function displayDial(i){
+ const pending=dial?.vfo===i,el=$('hz'+i);text('hz'+i,formatHz(pending?dial.goal:freq(i)));
+ if(el.hasAttribute('data-pending')!==pending)el.toggleAttribute('data-pending',pending);const title=pending?tr('Целевая частота · ожидается подтверждение WOLF'):'';if(el.title!==title)el.title=title;
+}
+function resetDial(){if(!dial)return;const i=dial.vfo;clearTimeout(dial.timer);dial=null;window.wolfDialActive=false;displayDial(i)}
+function matchesVfo(i){return (i===0||i===1)&&browserOnline&&state?.online&&(state.model!=="AUTO")&&active()===i&&Number.isSafeInteger(freq(i))&&state.v[7]===0&&state.v[8]===0&&!held&&!state.held}
+function turn(i,ticks){
+ if(!matchesVfo(i)||!ticks||busy)return;
+ if(dial&&dial.vfo!==i)resetDial();
+ if(!dial)dial={vfo:i,mode:state.v[4+i],goal:freq(i),sent:null,pending:false,timer:0,started:performance.now()};
+ const d=dial;d.goal=Math.max(1,Math.min(99999999999,d.goal+Math.round(ticks*Number($('step').value))));
+ const knob=$('enc'+i);knob.angle=(knob.angle||0)+ticks*15;knob.style.setProperty('--turn',knob.angle+'deg');
+ window.wolfDialActive=true;displayDial(i);
+ if(!d.pending&&!d.timer)d.timer=setTimeout(()=>flushDial(d),12);
+}
+async function flushDial(d){
+ d.timer=0;if(d!==dial||!matchesVfo(d.vfo)||state.v[4+d.vfo]!==d.mode){if(d===dial)resetDial();return}
+ if(d.pending)return;
+ if(d.goal===freq(d.vfo)){resetDial();return}
+ d.pending=true;d.sent=d.goal;d.ack=false;
+ try{
+   await post(d.vfo?'dialB':'dialA',String(d.sent));
+   if(d!==dial)return;d.ack=true;
+   d.timer=setTimeout(()=>{if(d===dial){resetDial();say(tr('Нет подтверждения частоты от WOLF'))}},5000);
+   syncDial();
+ }catch(e){
+   if(d!==dial)return;
+   if(e.status===409&&performance.now()-d.started<3200){d.pending=false;d.timer=setTimeout(()=>flushDial(d),120)}
+   else{resetDial();say(e.message)}
+ }
+}
+function syncDial(){
+ const d=dial;if(!d)return;
+ if(!matchesVfo(d.vfo)||state.v[4+d.vfo]!==d.mode){resetDial();return}
+ if(d.ack&&freq(d.vfo)===d.sent){
+   clearTimeout(d.timer);d.ack=d.pending=false;d.started=performance.now();
+   if(d.goal===d.sent)resetDial();else d.timer=setTimeout(()=>flushDial(d),0);
+ }
+}
+for(let i=0;i<2;i++){
+ $('choose'+i).onclick=()=>{if(active()!==i){resetDial();send('vfo',String(i))}};
+ const k=$('enc'+i);let last=null,acc=0,cx=0,cy=0;
+ function angle(e){return Math.atan2(e.clientY-cy,e.clientX-cx)*180/Math.PI}
+ k.onpointerdown=e=>{if(e.button!==0)return;e.preventDefault();k.focus();k.setPointerCapture(e.pointerId);const r=k.getBoundingClientRect();cx=r.x+r.width/2;cy=r.y+r.height/2;last=angle(e);acc=0};
+ k.onpointermove=e=>{if(last===null||!k.hasPointerCapture(e.pointerId))return;const a=angle(e);acc+=(a-last+540)%360-180;last=a;const n=Math.trunc(acc/15);if(n){turn(i,n);acc-=n*15}};
+ k.onlostpointercapture=()=>{last=null};k.addEventListener('wheel',e=>{e.preventDefault();turn(i,-Math.sign(e.deltaY))},{passive:false});
+ k.onkeydown=e=>{const n={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(n){e.preventDefault();turn(i,n)}};
+}
+function render(){
+ 
+ if(state?.pins)text('pinInfo','GPIO '+state.pins[0]+' SDA / GPIO '+state.pins[1]+' SCL / 0x76');
+ const live=browserOnline&&!!state?.online, v=live?state.v:[],ts=live&&(state.model!=="AUTO"),active=v[1], tx=v[7];
+ $('offlineBrowse').hidden=live;
+ const m=(active===0||active===1)?v[4+active]:null;
+ window.wolfPan?.update({mode:m,rx:tx===0&&v[8]===0,active,vfo:v[2+active],sample:live?state.sample:null,a:v[2],b:v[3]});
+ syncDial();
+ const enabled=state?.enabled!==false;
+ $('connection').disabled=!state||!browserOnline||switching;
+ text('connection',!browserOnline?tr('Связь с WOLF'):enabled?(live?tr('Отключить I²C'):tr('Отменить I²C')):tr('Связь с WOLF'));
+ text('link',!enabled?tr('Отключено'):live?tr('I²C на связи'):browserOnline?tr('I²C ожидание'):tr('ESP вне сети'));$('link').className='led '+(live?'good':'bad');
+ text('cat',state?.model?.replace('WOLF-','')||'CAT —');$('cat').className='led '+(ts?'good':'');
+ document.querySelectorAll('.write').forEach(b=>b.disabled=!ts);$('rx').disabled=!live;$('ask').disabled=$('sendMsg').disabled=!live;
+ for(let i=0;i<2;i++){const isA=active===i,selectedTx=(v[9]===1?1-active:active)===i;
+ $('enc'+i).hidden=!isA;$('enc'+i).disabled=!ts||!matchesVfo(i);
+ $('choose'+i).setAttribute('aria-pressed',String(isA));
+ $('card'+i).classList.toggle('active',isA);if(live)displayDial(i);else{text('hz'+i,formatHz(v[2+i]));$('hz'+i).removeAttribute('data-pending');}text('mode'+i,modeNames[v[4+i]]??(v[4+i]!=null?'#'+v[4+i]:'—'));
+ const role=tx===1&&selectedTx?'TX':tx===0&&isA?'RX':selectedTx&&v[9]===1?'TX · SPLIT':isA?'VFO':'—';text('role'+i,role);$('role'+i).className='rxlabel '+(role==='RX'?'live':role==='TX'?'tx':'')}
+ const rawAnt=known('AN'),ant=rawAnt===null?-1:Number(rawAnt);
+ text('antenna',ant>=0&&ant<4?tr('Антенна · ANT ')+(ant+1):tr('Антенна —'));
+ $('antenna').disabled=!ts||tx!==0||v[8]!==0;$('antMore').disabled=$('antenna').disabled;if($('antenna').disabled)antMenu(false);
+ Array.from($('antList').children).forEach((b,i)=>b.setAttribute('aria-pressed',String(ant===i)));
+ on('va',active===0);on('vb',active===1);on('split',v[9]===1);on('tune',v[8]===1);
+ $('split').disabled=!ts||v[9]==null; $('copy').disabled=!ts||v[2]==null;
+ for(const op of ['ptt','tune'])$(op).disabled=!ts||((tx!==0||v[8]!==0||state.held)&&held?.op!==op);
+ if(active!==previousVfo){$('freqInput').value='';previousVfo=active}
+ text('target',active==null?'VFO —':'VFO '+(active?'B':'A'));
+ bands.forEach((b,i)=>on('band'+i,active!=null&&freq(active)>=b[2]&&freq(active)<=b[3]));const ft=state?.model==='WOLF-FT450';text('m5',ft?'AM':'SAM');
+ for(const [c,n] of Object.entries(modes)){$('m'+c).hidden=ft&&Number(c)>5;on('m'+c,active!=null&&v[4+active]===(ft&&c==='5'?5:n))}
+ if(ft)$('band11').disabled=true;
+ for(const [k,label] of Object.entries(switchInfo)){const val=switchVal(k);on('sw'+k,val!==null&&val!==0);$('sw'+k).title=val===null?tr('Нажмите для опроса CAT'):label+' · '+val;if(k==='NR')text('sw'+k,val?label+' '+val:label)}
+ for(const [k,[,unit]] of Object.entries(metrics)){let raw=known(k,k.startsWith('SM')?10000:60000);if(k.startsWith('RM.')&&(tx!==1||known(k,12000)===null))raw=null;if((k==='SM2'||k==='SM3')&&tx!==0)raw=null;
+ const val=raw===null?'—':k==='SM2'||k==='SM3'?-Math.abs(Number(raw)):k==='AN'?'ANT '+(Number(raw)+1):['ID','PA','AC'].includes(k)?raw:Number(raw);
+ text('val'+k,String(val)+(raw!==null&&unit?' '+unit:''))}
+ updateMeter();window.wolfInstruments?.telemetry(live,v);
+ text('manual',state?.manual?tr('Ручной запрос · ')+state.manual.replace(/ → таймаут$/,document.documentElement.lang==='en'?' → timeout':' → таймаут'):'');const a=state?.stat||[];text('diag',tr('Кадры состояния ')+(a[0]??'—')+tr(' · Опросы 20h ')+(a[1]??'—')+tr(' · Чтения CAT ')+(a[2]??'—')+tr(' · Ошибки кадров ')+(a[3]??'—')+tr(' · Короткие чтения ')+(a[4]??'—')+tr(' · Таймауты ')+(a[5]??'—')+tr(' | Последняя команда: ')+(state?.cmd||'—')+tr(' | Последний ответ: ')+(state?.reply||'—'));
+ text('note',Date.now()<noteUntil?localNote:!browserOnline?tr('Подключите Mac к WolfLink'):!enabled?tr('Для связи по I²C нажмите «Связь с WOLF»'):!state.bus?tr('Ошибка запуска I²C'):!live?tr('Ожидание опроса от Волка'):!ts?tr('Ожидание ответа CAT ID'):tr(state.note)||tr('Управление готово'));
+}
+window.addEventListener('wolf-state',e=>{
+ const s=e.detail;
+ if(bootAt>s.at){window.wolfPan.reset()}
+ const transmitting=s.online&&(s.v[7]===1||s.v[8]===1);
+ if(!transmitting)txSince=null;
+ else if(txSince===null||bootAt>s.at)txSince=(state?.online && bootAt<=s.at)?(state.at+1)>>>0:s.at;
+ bootAt=s.at;state=s;browserOnline=true;render();
+});
+window.addEventListener('wolf-link',()=>{browserOnline=false;state=null;txSince=null;releaseHold();window.wolfPan.reset();window.resetPlotFrames();render()});
+setInterval(()=>text('clock',new Date().toLocaleTimeString(document.documentElement.lang)),1000);render();window.wolfDesktop.run();
+</script><script>
+$('logBtn').onclick=e=>{e.preventDefault();bridge?.logbook()};
+$('settingsBtn').onclick=e=>{e.preventDefault();bridge?.settings()};
+$('speaker').onclick=()=>bridge?.sound();
+$('plotsToggle').onclick=()=>{
+ window.plotsPaused=!window.plotsPaused;
+ $('plotsToggle').setAttribute('aria-pressed',String(window.plotsPaused));
+ text('plotsToggle',window.plotsPaused?tr('Возобновить графики'):tr('Пауза графиков'));
+ if(!window.plotsPaused){window.wolfPro?.resume();window.wolfPan.redraw();render()}
+};
+const volumeSlider=$('volume');let adjusting=false;
+function setVolume(n){n=Math.max(0,Math.min(10000,n));volumeSlider.value=n;text('volNumber',Number((n/100).toFixed(2))+'%');bridge?.volume(n)}
+volumeSlider.onpointerdown=()=>adjusting=true;
+window.addEventListener('pointerup',()=>adjusting=false);
+window.addEventListener('pointercancel',()=>adjusting=false);
+volumeSlider.oninput=()=>setVolume(Number(volumeSlider.value));
+$('volLess').onclick=()=>setVolume(Number(volumeSlider.value)-500);
+$('volMore').onclick=()=>setVolume(Number(volumeSlider.value)+500);
+</script><script src="digital_ui.js"></script><script src="hotkeys.js"></script><script src="instruments.js"></script></html>
