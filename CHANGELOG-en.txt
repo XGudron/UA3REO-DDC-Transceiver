@@ -1,3 +1,8 @@
+----Version 16.7.2----
++STM32: Fixed a bug in distance-to-correspondent calculations in FTx, Tnx SP7MFR
++STM32: Fixed a bug in the CAT "AN" command, Tnx R3TLI
++STM32: Improved smoothing when measuring the STM32 reference voltage
+
 ----Version 16.7.1----
 +STM32: The "Show secondary VFO" setting now has 3 levels of adjustment Off/Auto/Always, Tnx EA5GSA
 +STM32: Added TX high-pass filter adjustment for NFM "FM HPF TX Pass", Tnx RK6ZH
